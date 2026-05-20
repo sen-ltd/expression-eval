@@ -49,3 +49,11 @@ MIT
 - 📝 **解説記事**: TBD
 
 🛠 *Built by [SEN LLC](https://sen.ltd) as part of an ongoing series of small, focused developer tools.*
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/expression-eval/
+- 📝 記事: https://qiita.com/sen-ltd/items/d46def00fcca5a3daf94
+- 📝 dev.to: https://dev.to/sendotltd/a-math-expression-parser-in-250-lines-of-javascript-recursive-descent-right-associative-and-ebb
+<!-- /sen-publish:links -->
