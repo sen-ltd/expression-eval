@@ -1,0 +1,12 @@
+{
+  "name": "expression-eval",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Math-expression parser + evaluator with live AST tracing. Recursive descent, right-associative ^, function calls, variables. Vanilla JS, no dependencies.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}

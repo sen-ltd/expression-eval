@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Expression Eval — 数式パーサ + 評価器</title>
+  <meta name="description" content="数式を入力すると、トークン列・AST・評価結果を即表示する。再帰下降パーサと演算子優先順位法。" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Expression Eval <span class="sub">数式パーサ + 評価器</span></h1>
+      <p class="lede">
+        数式を入力すると、トークン列・抽象構文木 (AST)・評価結果をリアルタイムに表示します。
+        再帰下降パーサで実装。<code>^</code> は右結合、<code>-2^2 = -4</code>、関数・変数・定数 (<code>pi</code> <code>e</code> <code>tau</code>) に対応。
+      </p>
+    </header>
+
+    <section class="input-section">
+      <label class="input-label" for="expr-input">数式</label>
+      <input
+        id="expr-input"
+        type="text"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+        placeholder="2 + 3 * sin(pi / 4)"
+        value="sqrt(3^2 + 4^2) + sin(pi/6) * 2"
+      />
+      <div id="error-bar" class="error-bar" hidden></div>
+      <div class="result-row">
+        <span class="result-label">=</span>
+        <span id="result-value" class="result-value">—</span>
+      </div>
+    </section>
+
+    <section class="examples">
+      <h3>例</h3>
+      <div class="example-list">
+        <button class="example" data-expr="2 + 3 * 4">2 + 3 * 4</button>
+        <button class="example" data-expr="2^3^2">2^3^2 (右結合)</button>
+        <button class="example" data-expr="-2^2">-2^2 (= -4)</button>
+        <button class="example" data-expr="(-2)^2">(-2)^2 (= 4)</button>
+        <button class="example" data-expr="sin(pi/2)">sin(π/2)</button>
+        <button class="example" data-expr="sqrt(3^2 + 4^2)">sqrt(3² + 4²)</button>
+        <button class="example" data-expr="log(e^5)">log(e^5)</button>
+        <button class="example" data-expr="hypot(1, 2, 3)">hypot(1, 2, 3)</button>
+        <button class="example" data-expr="min(3, 1, 4, 1, 5, 9, 2, 6)">min(3, 1, 4, 1, 5, 9, 2, 6)</button>
+        <button class="example" data-expr="atan2(1, 1) * 4">atan2(1, 1) * 4 (= π)</button>
+      </div>
+    </section>
+
+    <section class="variables">
+      <h3>変数</h3>
+      <p class="hint">右辺で使う変数を <code>name = value</code> 形式で 1 行 1 つ書くと、数式から参照できます。</p>
+      <textarea id="vars-input" placeholder="x = 3&#10;y = 4">x = 3
+y = 4</textarea>
+    </section>
+
+    <section class="trace">
+      <div class="trace-card">
+        <h3>トークン列</h3>
+        <pre id="tokens-view"></pre>
+      </div>
+      <div class="trace-card">
+        <h3>抽象構文木 (AST)</h3>
+        <pre id="ast-view"></pre>
+      </div>
+    </section>
+
+    <section class="reference">
+      <h3>サポートする関数</h3>
+      <div class="func-grid">
+        <div><code>sin</code> <code>cos</code> <code>tan</code></div>
+        <div><code>asin</code> <code>acos</code> <code>atan</code> <code>atan2</code></div>
+        <div><code>sqrt</code> <code>cbrt</code> <code>pow</code> <code>hypot</code></div>
+        <div><code>log</code> <code>log2</code> <code>log10</code> <code>exp</code></div>
+        <div><code>abs</code> <code>floor</code> <code>ceil</code> <code>round</code> <code>sign</code></div>
+        <div><code>min</code> <code>max</code></div>
+      </div>
+      <h3>演算子優先順位 (低→高)</h3>
+      <ol class="precedence">
+        <li><code>+</code> <code>-</code> (加減算、左結合)</li>
+        <li><code>*</code> <code>/</code> <code>%</code> (乗除算、左結合)</li>
+        <li><code>-</code> <code>+</code> (単項、右結合)</li>
+        <li><code>^</code> (べき乗、<strong>右結合</strong>)</li>
+      </ol>
+    </section>
+
+    <footer>
+      <a href="https://github.com/sen-ltd/expression-eval">GitHub</a> · MIT · <a href="https://sen.ltd">SEN LLC</a>
+    </footer>
+  </main>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
